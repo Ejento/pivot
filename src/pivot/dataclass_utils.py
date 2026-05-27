@@ -132,7 +132,7 @@ def resolve_binary_path(target_bin_name: str) -> str:
         if os.path.exists(target_bin_name):
 
             if os.access(target_bin_name, os.X_OK):
-                os.path.abspath(target_bin_name)
+                return os.path.abspath(target_bin_name)
             else:
                 pivot_logger.error(f"{target_bin_name} is not executable")
                 return None
